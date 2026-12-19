@@ -1,8 +1,11 @@
 ﻿import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import locationsData from '../data/locations.json';
+import { companyDetails } from '../data/walkerData';
+import { getLocationFaqs } from '../data/localizedFaqs';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import ContextualFAQ from '../components/ContextualFAQ';
 
 export default function LocationPage() {
   const { main, sub } = useParams();
@@ -34,12 +37,19 @@ export default function LocationPage() {
           className="prose prose-lg prose-slate max-w-none"
           dangerouslySetInnerHTML={{ __html: location.content }} 
         />
+
+        <ContextualFAQ
+          badge={`${location.sub_location} Contractor FAQ`}
+          title={`Frequently Asked Questions: General Contracting in ${location.sub_location}, ${location.main_location}`}
+          subtitle={`Costs, ${location.main_location} building permits, laneway house rules, and timelines for homeowners in ${location.sub_location}.`}
+          faqs={getLocationFaqs(location.main_location, location.sub_location)}
+        />
         
-        <div className="mt-16 p-8 bg-slate-50 border border-slate-200 rounded-2xl text-center">
+        <div className="mt-12 p-8 bg-slate-50 border border-slate-200 rounded-2xl text-center">
           <h3 className="text-2xl font-bold mb-4">Ready to build in {location.sub_location}?</h3>
-          <p className="text-slate-600 mb-6">Contact Walker General Contractors today for a free consultation.</p>
-          <a href="tel:+16045550198" className="inline-block px-8 py-4 bg-[#8CC63F] text-slate-950 font-bold uppercase tracking-wider rounded-xl">
-            Call Now: (604) 555-0198
+          <p className="text-slate-600 mb-6">Contact Walker General Contractors today for a free on-site consultation in {location.sub_location}, {location.main_location}.</p>
+          <a href={`tel:${companyDetails.phone}`} className="inline-block px-8 py-4 bg-[#8CC63F] text-slate-950 font-bold uppercase tracking-wider rounded-xl hover:bg-[#7CB334] transition-colors">
+            Call Now: {companyDetails.phoneFormatted}
           </a>
         </div>
       </div>

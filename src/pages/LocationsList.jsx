@@ -1,8 +1,10 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import locationsData from '../data/locations.json';
+import { locationsDirectoryFaqs } from '../data/localizedFaqs';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import ContextualFAQ from '../components/ContextualFAQ';
 
 export default function LocationsList() {
   // Group by main location
@@ -38,6 +40,15 @@ export default function LocationsList() {
               </ul>
             </div>
           ))}
+        </div>
+
+        <div className="mt-16 max-w-4xl mx-auto">
+          <ContextualFAQ
+            badge="Greater Vancouver Service Areas FAQ"
+            title="General Contractor & Permitting FAQs Across the Lower Mainland"
+            subtitle="Common questions about our North Vancouver, West Vancouver, Vancouver, Burnaby, and Tri-Cities construction services."
+            faqs={locationsDirectoryFaqs}
+          />
         </div>
       </div>
       

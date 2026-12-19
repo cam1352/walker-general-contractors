@@ -1,5 +1,6 @@
 import React from 'react';
-import { Star, Quote, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Star, Quote, MapPin, ChevronRight } from 'lucide-react';
 import { testimonials } from '../data/walkerData';
 
 export default function Testimonials() {
@@ -46,6 +47,16 @@ export default function Testimonials() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link
+            to="/reviews"
+            className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-xl bg-[#8CC63F] text-slate-950 font-bold text-xs uppercase tracking-wider hover:bg-[#7CB334] shadow-lg shadow-[#8CC63F]/20 transition-all"
+          >
+            <span>Read All 20 Verified Reviews</span>
+            <ChevronRight className="w-4 h-4" />
+          </Link>
         </div>
 
       </div>

@@ -19,6 +19,9 @@ import LocationPage from './pages/LocationPage';
 import LocationsList from './pages/LocationsList';
 import BrochurePage from './pages/BrochurePage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
+import ReviewsPage from './pages/ReviewsPage';
+import BlogPage from './pages/BlogPage';
+import BlogPostPage from './pages/BlogPostPage';
 
 function HomePage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -136,7 +139,10 @@ export default function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/locations" element={<LocationsList />} />
-          <Route path="/overview" element={<BrochurePage />} />
+      <Route path="/overview" element={<BrochurePage />} />
+      <Route path="/reviews" element={<ReviewsPage />} />
+      <Route path="/blog" element={<BlogPage />} />
+      <Route path="/blog/:slug" element={<BlogPostPage />} />
       <Route path="/services/:serviceId" element={<ServiceDetailPage />} />
       <Route path="/subcontractors" element={<SubcontractorPage />} />
       <Route path="/locations/:main/:sub" element={<LocationPage />} />

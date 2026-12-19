@@ -1,8 +1,10 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { services, companyDetails } from '../data/walkerData';
+import { getServiceFaqs } from '../data/localizedFaqs';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import ContextualFAQ from '../components/ContextualFAQ';
 import { CheckCircle2, ChevronRight, Phone, ShieldCheck, Home, Building2, ChefHat, Bath, Layers, Hammer } from 'lucide-react';
 
 const iconMap = { Home, Hammer, Building2, ChefHat, Bath, Layers };
@@ -110,6 +112,13 @@ export default function ServiceDetailPage() {
                   </div>
                 </div>
               </div>
+
+              <ContextualFAQ
+                badge={`${service.title} FAQ`}
+                title={`${service.title} FAQs — Vancouver & North Shore`}
+                subtitle={`Pricing per sq ft, municipal permits, timelines, and warranty details for ${service.title.toLowerCase()} in North Vancouver, West Vancouver & Greater Vancouver.`}
+                faqs={getServiceFaqs(service.id, service.title)}
+              />
 
               <div className="pt-8 border-t border-slate-200">
                 <h3 className="text-xl font-bold text-slate-900 mb-6">Complementary Contracting Services</h3>
