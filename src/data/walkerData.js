@@ -1,3 +1,5 @@
+import { additionalServices } from './additionalServices';
+
 export const companyDetails = {
   name: "Walker General Contractors",
   shortName: "WGC",
@@ -172,7 +174,8 @@ export const services = [
       "Low-voltage landscape lighting"
     ],
     bgImage: "https://images.unsplash.com/photo-1558904541-efa843a96f09?auto=format&fit=crop&w=1200&q=80"
-  }
+  },
+  ...additionalServices
 ];
 
 export const portfolioProjects = [

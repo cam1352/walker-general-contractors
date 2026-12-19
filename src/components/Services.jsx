@@ -1,16 +1,29 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Home, Hammer, Building2, ChefHat, Bath, Layers, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Home, Hammer, Building2, ChefHat, Bath, Layers, CheckCircle2, ChevronRight, Search } from 'lucide-react';
 import { services } from '../data/walkerData';
 
 const iconMap = { Home, Hammer, Building2, ChefHat, Bath, Layers };
 
 export default function Services({ onOpenContact }) {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showAll, setShowAll] = useState(false);
 
-  const filteredServices = activeCategory === 'All'
-    ? services
-    : services.filter(s => s.category === activeCategory);
+  const q = searchQuery.trim().toLowerCase();
+  const filteredServices = services.filter((s) => {
+    const matchesCat = activeCategory === 'All' || s.category === activeCategory;
+    const matchesSearch =
+      !q ||
+      s.title.toLowerCase().includes(q) ||
+      s.summary.toLowerCase().includes(q) ||
+      s.category.toLowerCase().includes(q);
+    return matchesCat && matchesSearch;
+  });
+
+  const visibleServices = showAll || activeCategory !== 'All' || q
+    ? filteredServices
+    : filteredServices.slice(0, 9);
 
   return (
     <section id="services" className="py-24 bg-slate-900/40 relative">
@@ -29,21 +42,34 @@ export default function Services({ onOpenContact }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 bg-slate-950 p-1.5 rounded-xl border border-slate-800 self-start md:self-end">
-            {['All', 'Build', 'Renovation', 'Infill'].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${activeCategory === cat ? 'bg-[#8CC63F] text-slate-950 shadow-md shadow-[#8CC63F]/20' : 'text-slate-400 hover:text-white'}`}
-              >
-                {cat === 'All' ? 'All Services' : cat}
-              </button>
-            ))}
+          <div className="flex flex-col sm:items-end gap-3 self-start md:self-end w-full md:w-auto">
+            <div className="relative w-full sm:w-72">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder={`Search all ${services.length} services (e.g. restaurant, office)...`}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#8CC63F]"
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+              {['All', 'Renovation', 'Commercial', 'Build', 'Infill', 'Specialty'].map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-3 py-2 rounded-lg text-xs font-bold transition-all ${activeCategory === cat ? 'bg-[#8CC63F] text-slate-950 shadow-md shadow-[#8CC63F]/20' : 'text-slate-400 hover:text-white'}`}
+                >
+                  {cat === 'All' ? `All (${services.length})` : cat}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredServices.map((service) => {
+          {visibleServices.map((service) => {
             const IconComponent = iconMap[service.icon] || Home;
             return (
               <div
@@ -103,6 +129,18 @@ export default function Services({ onOpenContact }) {
             );
           })}
         </div>
+
+        {!showAll && activeCategory === 'All' && !q && filteredServices.length > 9 && (
+          <div className="mt-12 text-center">
+            <button
+              onClick={() => setShowAll(true)}
+              className="inline-flex items-center space-x-2 px-8 py-4 rounded-xl bg-[#8CC63F] text-slate-950 font-bold text-xs uppercase tracking-wider hover:bg-[#7CB334] shadow-lg shadow-[#8CC63F]/20 transition-all"
+            >
+              <span>View All {services.length} Contracting Services</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
 
       </div>
     </section>
